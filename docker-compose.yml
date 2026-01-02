@@ -4,7 +4,7 @@ services:
     build: .
     container_name: firefly_pico
     ports:
-      - "6977:80"
+      - "6977:3000"
     env_file:
       - ./.env
     depends_on:
@@ -13,12 +13,12 @@ services:
       - firefly
 
   firefly-pico-postgresql:
-    image: postgres:latest
+    image: postgres:18
     container_name: firefly_pico_db
     env_file:
       - ./.env
     volumes:
-      - firefly-pico-db-data:/var/lib/postgresql/data
+      - firefly-pico-db-data:/var/lib/postgresql
     networks:
       - firefly
 
